@@ -38,6 +38,7 @@ public:
 	void setAudioOutputDuckingEnabled(bool enabled) override;
     void addExternalAudioSamples(std::vector<uint8_t> &&samples) override;
     void setIsLowBatteryLevel(bool isLowBatteryLevel) override;
+    void setIsNoiseSuppressionEnabled(bool enabled) override;
     static std::vector<std::string> GetVersions();
     static int GetConnectionMaxLayer();
 	std::string getLastError() override;
