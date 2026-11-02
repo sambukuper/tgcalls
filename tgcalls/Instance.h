@@ -211,6 +211,8 @@ public:
     virtual std::string getVideoStatsLine() {
         return std::string();
     }
+    virtual void setIsNoiseSuppressionEnabled(bool enabled) {
+    }
 
 	virtual std::string getLastError() = 0;
 	virtual std::string getDebugInfo() = 0;
