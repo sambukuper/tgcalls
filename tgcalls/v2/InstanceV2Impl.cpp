@@ -219,7 +219,7 @@ public:
 
     void setIsNoiseSuppressionEnabled(bool enabled) {
         _threads->getWorkerThread()->BlockingCall([&]() {
-            cricket::AudioOptions options;
+            webrtc::AudioOptions options;
             options.echo_cancellation = true;
             options.noise_suppression = enabled;
             _outgoingAudioChannel->send_channel()->SetAudioSend(_ssrc, !_isMuted, &options, _audioSource);
@@ -2273,7 +2273,7 @@ private:
     std::function<webrtc::scoped_refptr<WrappedAudioDeviceModule>(webrtc::TaskQueueFactory*)> _createWrappedAudioDeviceModule;
     MediaDevicesConfig _devicesConfig;
     FilePath _statsLogPath;
-    rtc::scoped_refptr<webrtc::AudioProcessing> _audioProcessing;
+    webrtc::scoped_refptr<webrtc::AudioProcessing> _audioProcessing;
     bool _enableNoiseSuppression = true;
     
     std::map<std::string, json11::Json> _customParameters;
